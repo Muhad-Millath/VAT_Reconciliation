@@ -1,0 +1,131 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Func_OracleFusion_SignOut" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_OracleFusionURL" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1113.6,1414.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Func_OracleFusion_SignOut_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>SystenCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Func_OracleFusion_SignOut" sap:VirtualizedContainerService.HintSize="545.6,1349.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log message (State of Process)" sap:VirtualizedContainerService.HintSize="483.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Signing out from Oracle Fusion...&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" DisplayName="Use Browser Chrome - Oracle Applications" sap:VirtualizedContainerService.HintSize="483.2,1104.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" InteractionMode="Simulate" OpenMode="Never" Version="V1">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,888" sap2010:WorkflowViewState.IdRef="Sequence_10">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="Log message (State of Process)" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;Going to signed out From Oracle Fusion&quot;]" />
+            <uix:NClick ClickType="Single" DisplayName="Click - Dropdown button" sap:VirtualizedContainerService.HintSize="387.2,167.2" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://ehpc.fa.em2.oraclecloud.com/fscmUI/faces/FuseWelcome?_adf.ctrl-state=bjyt877gi_5&amp;fnd=%3B%3B%3B%3Bfalse%3B256%3B%3B%3B&amp;_afrLoop=26244805408266572" DesignTimeRectangle="1503, 193, 27, 27" ElementType="Icon" FriendlyName="'IMG pt1:_UIScmil2u'" FullSelectorArgument="&lt;webctrl id='pt1:_UIScmil2u' tag='IMG' /&gt;" FuzzySelectorArgument="&lt;webctrl id='pt1:_UIScmil2u' tag='IMG' type='' aaname='Settings and Actions' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAB8AAAAfCAYAAAAfrhY5AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAYtSURBVFhHxZfbb9PnGcf3D+yi2w0X3TppEtNUTZu0g6a1Q23VTlOqatqmFTSWbh0k8Tn272c7jpM4zdHQsjSQhpyMkhBMDkASh5xInNjOwSQQkwNJIJAUChQBZRfjetJnz+sBJcWRvCnaLr76xc7vfT7P6X3e1187dBn+X3oKr1n+J71XHzG78YDVG3e3Xcqusq84m+Dqi+krtwi0BcnzfYBJcz6WhknXMIoMz8qhk6W72e/ysF9zY3C6MT5dk1rKrrKvOE8cSMKVRw0tbSkWfQl/VhZdxyqy2HPJ1R1YHbnyrv6VtamlOKG1R1/CVUo0b+FzLxoFrmDKCbPDgcUhn225/H5vJrt2vcYvf/EKu3fvwWiX77+ydispjuI9hauapHpRpVjBzQJXYJPZyuuvvcF3vrWD7+34Jj98cQc7X/o2Gb99F6Pj+fVbSfH+I7jZYmPvH//EN77+Aua3dpJoKCRR/wHWjFd49ccvY7A7UtpIpfTgmiuZbpvdjjFX54033+L7332R89Um7oVqkjpXpfP2z3dikHKkspFKacGNjjxpJlVrG9nSUO+8/Wt++tILBLU/cCAzg1bne5Rl/oqcPRlS922O3OTwSOQ62S4r72u5uE1ZVO55h5VjpdwJNbMYqOBK52Ea/QVSmvS6XSntyM2agxyB73PplLidRD45yMIRjbVACbP+HMbKs6kvsmHZbniO7pKU2yX1dnI0r/ztRDft46O9b3LS/T6XGoo4kf9n7FmZkqVthmfpzuQAcVolerOXv7p86AfK8OW8x29+8jKZr/6A3+36kUw4b9r7XCktuEnSbpLxaZRpZpAs5JdX0T1ygf6RBZpL8/Dv+RklWRnYpBwWu0ckT8mSWbPLuq0zkRbcKKk0SvQGUV1rF/HFW8xefsj04h0SM5cI1tdQXFBAdaBT3pcJmXRWjeRtgBskAqvHQ31bJxdWP2d2+Qsic3eJLX1Oa1+co+1hDgX6OHJ8hCJ/LSZXUfLQUeeBWSaieYupl17kErHN66M/luDilb8zd+0RA1PrDMzcYHTxPsMLD+kYu8bxgXmGplY51BjE6Mx7ZiQ/b1MpLXi2w015dRODE6tMLz1g9upDRhMbhGLrTCzcY3L+Dufi1xkSZ4Zn1wlFE3gqP0z2iIo8eR6ksJtm5C5qWto5O7HMeOIuMysPmEx8Snt4g6GL94ksPmBk7jMBX6c//g/6ptc5Ex7G4jIkR7LV5k5pNy24QTz3lB0kOBBneOYm05cl2oWbdIdXJOIbRBK3Gb0gjpy/SjS2TGj8MgPztykLnCLH4cVqT910acFNMtfNrgKqAt30T20wNneb+Mq9ZN0H458yNPsZffLsnlinOzLPqf5ZIpFVIqMX8RXJiWe3pbSbFtwi3W6WfV5W3UrHuSWp7U0mlu8xOP8FHdF1guE12sevc3LsOh+P3+GThi4WWo9yLXiEWFcr+T5fcrsqW0+eSunBxXOLPL3+o9SejNI7uUH40l0mVu7TIykOhqY4c3aKYMc5Gk9HOVThZ7GrjkuddZwfG+dYe99TW/8lXMNVUsXBxkFaB5bojW8Qk2EzGJ5hsKefcGeQQLFsr727GWmuZWp6mrGZZSLTa3RHV/GW+DHr8v/ktlMOaOnB1Ylm0nOxF5ZyoG6Aj4NxTsnW6onfJDZ/i1h0hqXJCN21H/L6u3/huK+AlrNRKcka4YEZWsaXKSytkt6R2e9wiS1lz54e3CTdbtRsmPO81JwYp7Re0ts/R290hb7Jq/ROiSPSfE2hi5jKj+KX+V7d3EFTT5RTXcNUNndik8PIaJfzIQn/9+jdBN/q9qrGo1Eiz3a6qO+MUdE0iufIaWm0ZTrHVzkdu0b9GRmzXZPUSadX+A5jdudhKSrH5SnH4FX73PU45SKBawX5m2+vW93bzTLhjJJ6syePllCcv7VNYa08gb8tSnlgiMqGXj5qPENjcJDi5h4KK45h003Jg8hgL8bkND5OtYpYTTtNOK2b7+1b/WIxSxqNsjhHbjFufyPFtQKpH8JS2kS2r4H9xQGM/iD64T7yJcXWkgZytX2y1kG2vRyrlpNMs1JecZHYP/H8L5YnDiiPVEpUTbZbyq6y/wS8Cf6/F/wLywJQ8vwhbDMAAAAASUVORK5CYII=" InformativeScreenshot="95c21dfee417e2e0f299984302a37349.png" ScopeSelectorArgument="&lt;html app='chrome.exe' omit:htmlwindowname='*' title='*Fusion *Applications' /&gt;" SearchSteps="FuzzySelector, Image">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="1323, 197, 19, 19" ElementType="Icon" FriendlyName="'PATH'" FullSelectorArgument="&lt;webctrl idx='4' parentid='pt1:_UIShome::icon' tag='path' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' parentid='pt1:_UIShome::icon' tag='path' aaname='' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABcAAAAXCAYAAADgKtSgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFTSURBVEhLY+i5/P8/Idx96d//pCkbwBjExqYGGyZoeM2eR/+dkov/67n4gDGIDRLDphYd4zS86/zv/7HdS//ru/nBDYZhkFhsz3KwGmx6YRir4RXbbv23ic6AG2Yfn/u/csddMLaLzYaLg9SA1GIzA4RRDG8/8/1/WOOM/3quvmDNRl7B/xMnrf3fdfEvXA2InThx7X9DzyCIJUC1ID0gvchmgTDc8MLV5/6bB8fDXeWWUfm/4eBLDA0wDJIDqYGpB+kFmYGshqHl+Mf//mXdcEWm/lH/M+fvQ1GED2fO2/vfxC8Srh9kVuuJz2A5BlCkwSQCKvv+t5z4iGEAIQx2YHkP3ByQmSBxuOG+JR0YmkjFvsXt2A0HeQddManYrxwSvKOGo+BRw7HiUcOxYpyGmwVE/3dNr6AIg8zAajg1MdzwkvWXwBxqYpCZYMNBBG3w//8AWs8FhY9R68MAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:LogMessage DisplayName="Log message (State of Process)" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;Successfully signed out From Oracle Fusion&quot;]" />
+            <uix:NClick ClickType="Single" DisplayName="Click - Sign Out button" sap:VirtualizedContainerService.HintSize="387.2,167.2" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://ehpc.fa.em2.oraclecloud.com/fscmUI/faces/FuseWelcome?_adf.ctrl-state=bjyt877gi_5&amp;fnd=%3B%3B%3B%3Bfalse%3B256%3B%3B%3B&amp;_afrLoop=26244805408266572" DesignTimeRectangle="1454, 244, 51, 19" ElementType="Text" FriendlyName="'Sign Out'" FullSelectorArgument="&lt;webctrl id='pt1:_UISlg1' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl id='pt1:_UISlg1' tag='A' type='' aaname='Sign Out' check:text='Sign Out' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADcAAAAXCAYAAACvd9dwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGmSURBVFhH7ZQ9TgMxEEapOQEngINwAk6QC0BJAxItJV1oKRENKShoQIiGghTQICQaCpBoEBIFFBQmz9pZfet4vdkkCrtoP8nan7Fn5o3HXnL/WB1cW9XBtVUdXFtVgHv9+HJre2dueevEj/3zB///9vndbRxeu8/vH/89b4VxNfYsyuEIsH5w6Z+LFIVbHYHxVPWObvyYVP2rp7Hi53A4Z8IiRTIAlBUU2+DuJftKKwlHAJzFWg/b7uA++3K+Zax9aCccWxK8M1a2T3N7WfJVBVU78dWP5cRTW1p3u3DmcEZSYbUUDps6MOe2BnAFCuerLh7fxtpRpXHL4EwUoXTnVCTD+bPJ5qisjQAwOIJowqzZydaG+hM4RNDN46F/V7hYotPCsSZ1K+Knqi1NteCQLaiCI8Fp4PBLJ8RsiOKar5ngmKzG2M4hQLTazNNzWgcOsS526QCtccK42BmmEB4V4PTWiZ05E051HgkaUF04ZAUynwwrlon1xDI7cTQn5vNfgZNtOalCoKaoNtxwBKHbT8V0l5uk2nCp9m2a5tKWTVUH10459wseD/cTmMb9bQAAAABJRU5ErkJggg==" InformativeScreenshot="f3152265ec845358e8f7481a97d056c2.png" ScopeSelectorArgument="&lt;html app='chrome.exe' omit:htmlwindowname='*' title='*Fusion *Applications' /&gt;" SearchSteps="FuzzySelector, Image">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="1105, 233, 204, 32" FriendlyName="'Settings and Actions'" FullSelectorArgument="&lt;webctrl tag='H1' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H1' type='' aaname='Settings and Actions' check:text='Settings and Actions' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:LogMessage DisplayName="Log message (State of Process)" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_19" Level="Info" Message="[&quot;Successfully signed out From Oracle Fusion&quot;]" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="263e50e2ed82d290921f84b3cea77aae.png" Selector="&lt;html app='chrome.exe' title='*Oracle*Applications*' /&gt;" Url="[in_OracleFusionURL]" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

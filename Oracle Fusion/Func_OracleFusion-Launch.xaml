@@ -1,0 +1,146 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Func_OracleFusion_Launch" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_OracleFusionURL" Type="InArgument(x:String)" />
+    <x:Property Name="out_bool_StartLogin" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1146.4,2701.6</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Func_OracleFusion_Launch_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="52">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="54">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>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" InformativeScreenshot="9751556428e11f8ef9778f500cd8c361.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='_afr_init_' title='*Cloud Sign In*' /&gt;" SearchSteps="FuzzySelector">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target DesignTimeRectangle="667, 468, 603, 55" ElementType="Text" FriendlyName="'Sign in'" FullSelectorArgument="&lt;webctrl aaname='       Sign in     ' parentid='idcs-app-shell-signin-background' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='       Sign in     ' parentid='idcs-app-shell-signin-background' tag='DIV' type='' check:text='Sign in' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <If Condition="[bool_OracleMainPageExists]" DisplayName="Validate Oracle Fusion already logged in" sap:VirtualizedContainerService.HintSize="998.4,728" sap2010:WorkflowViewState.IdRef="If_9">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="Successfully login to Oracle Fusion Process" sap:VirtualizedContainerService.HintSize="496,537.6" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign DisplayName="Assign - To Proceed with Login" sap:VirtualizedContainerService.HintSize="433.6,82.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[out_bool_StartLogin]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <uix:NClick ClickType="Single" DisplayName="Click - Aitken Spence Icon" sap:VirtualizedContainerService.HintSize="433.6,167.2" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://ehpc.fa.em2.oraclecloud.com/fscmUI/faces/AtkHomePageWelcome?_adf.ctrl-state=bjyt877gi_1&amp;_adf.no-new-window-redirect=true&amp;_afrLoop=26244596308363883&amp;_afrWindowMode=2&amp;_afrWindowId=null&amp;_afrFS=16&amp;_afrMT=screen&amp;_afrMFW=1536&amp;_afrMFH=747&amp;_afrMFDW=1536&amp;_afrMFDH=960&amp;_afrMFC=8&amp;_afrMFCI=0&amp;_afrMFM=0&amp;_afrMFR=96&amp;_afrMFG=0&amp;_afrMFS=0&amp;_afrMFO=0" DesignTimeRectangle="60, 231, 250, 51" FriendlyName="'A pt1:_UIScil1u'" FullSelectorArgument="&lt;webctrl id='pt1:_UIScil1u' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl id='pt1:_UIScil1u' tag='A' type='' aaname='Oracle Logo Home' /&gt;" ImageBase64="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" InformativeScreenshot="425470298a0aa9e19a939023c0d58cf8.png" ScopeSelectorArgument="&lt;html app='chrome.exe' omit:htmlwindowname='*' title='*Welcome' /&gt;" SearchSteps="FuzzySelector, Image" WaitForReadyArgument="Complete">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="24, 241, 30, 30" ElementType="Icon" FriendlyName="'Navigator'" FullSelectorArgument="&lt;webctrl tag='svg' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='svg' type='' aaname='' check:text='Navigator' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABNSURBVEhLY+i5/P8/PfGohVTHoxZSHWNYmDR14389Fx+q4ORpm1DMBuGBt5DWeNRCquOBTzSjqZRSPAItHE2llOJRC6mORy2kMv7/HwDS75Vi3UJdYQAAAABJRU5ErkJggg==" SearchSteps="FuzzySelector, Image" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <ui:LogMessage DisplayName="Log message (State of Process)" sap:VirtualizedContainerService.HintSize="433.6,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;Oracle Fusion is already logged in&quot;]" />
+                </Sequence>
+              </If.Then>
+            </If>
+            <If Condition="[bool_LoginPageExists.Equals(False) AND bool_OracleMainPageExists.Equals(False)]" DisplayName="If Oracle Fusion has failed to launch" sap:VirtualizedContainerService.HintSize="998.4,463.2" sap2010:WorkflowViewState.IdRef="If_10">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="Fail to launch Oracle Fusion" sap:VirtualizedContainerService.HintSize="449.6,272.8" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log message (State of Process)" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_18" Level="Error" Message="[&quot;Fail to launch Oracle Fusion.&quot;]" />
+                  <Throw DisplayName="Throw - Fail to launch Oracle Fusion" Exception="[new Exception(&quot;Oracle Fusion did not launch properly&quot;)]" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="Throw_5" />
+                </Sequence>
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1168" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAuUSURBVFhHtZgJdJTVFcdHliwkgQQoCIEQAoRklswkwxayhyABElCgaG3lCFrqgh494mmrAbR42p4qO5EQEgibLbgUi1JlyUJYBA5UEesaBLKBkI0kJJmZd0//9703k2HRA1rfOf/zv/d+b777m/t9mZl8hh+7Do6NDrqYFjfvYpp9HXT4Upr90sVUuwsx61Jtmv3kxdS4DdVpcbOOjY0O1S/7+ZYl0L/bQwP7RlSnxs4FzB40bwMQwYVyO9V65RzXIobY22tTYvfWptgemTOgj8ka6O+rT/v/Wff1CzFVptievpQ2qhwA7QDgxpAGSpEQVJuCWkqshKpRNVGTGivjGtSVx52pSbEuvhfn1Kf/8SspONBveWTYA18lWkt4YtyYgSSMBFIwcAbQEKgpoOuVbBPVybFUnWyT8RfjLQdfiwybwz10uztbpgD/kI/jY5aiWRXkUo1jJZSeCIuB0NAj4Qbx1JI8YHAbVSdJCciFvObEGGOOMcC/p257e6tHly4+ACmUAF4NZRN18s6GqqmqwavgWqhZkVtFdSI80Upuh9hlXAmHCrmnbv/DyxToH4J3XeiZAjdScN4gEgDN4dwQsQRQriUh0FzFCfAE5AkxBME74wvs4y2FfNU0xq1XUkig36mx5j9pEM9UtGuhEU9GA0ASoBMEzRFzY1lXEB4xzE0aLyVOjo7+U1LPHt9/Ty6LHDwHk6mVl4LBNIBu7nE5CQWlYFhohKmw83S0Q+MtckKsSgUCoTbewk4X4rXL2Fz1asTABzTO9Wta32Dzf+PNZTdMpxPAA+HRTdNheU1EyyLOKymI8WZxPh6AAOMaYi0zy/Xp6Oiy7D69zBpLLf+IYN+ZKycvKr5vjLigQPhdSwAevWrKJ9c5O/ZVpY8Rtb/7DTX/ezd1fFtBwukkEi6ithpyXXyHnJ/NJ+exBHJ+ZCfn0Vjh/AhiPxqLPI5rqi7dpnNbm+uE7Wl7tH83jWcw9EkPN43eMv3MK8+l0ZepVg3Cl8Ht6t2733FVZpK4/PwCav/mK+LlcAqqb3FRdb1SQ6uLOhxCHhMNx8j5+TPkOpECQBtgrBDDSKn8iBWxlRyyZhWOo9by+TN6R2g8g8G2Zfqjtm33ivT1WbRn5mgJgksgL4v7EuD+4EtDldnponHrRuFsbCAnhvXJeQe9caSNXnqnhRZsbqYFW5pp6bstVFh6jU5+65B7yNFIrupNwnkyA0AxxECOI3DAuI7GADBG5qpm4bzddSxmrsYzGGK3Td9r2zZdQLRgSYa+HwA4jqHMdE5JVE5KoMathcLVfJUaMLG1e6/R7LVNlPBKA9kXX69xLzXQrDVNcg/vJedVclXhjR1PAqAFMgvHEbN0CHAyhkw6N+2RcNF/mxhq3TqtnQGtW6fTqKJptOnheHFunEnLrByQlxY+KSfX2Cro2e3NFP+ygoljLVJyA3KNnfc8u71FQgoHpv75UxrKBECTBpJOzsPsRkzZyIBtFdtDgwy2bdkzYzZnU8zmaVA2WbdMo8T12eJ0skV8O9bIorPQefxAaD1+FJdM0Jp9rZhQPcUuuj2Nwd7Ve1vla0XLV+T6aBRgooWWjqPIIWN2rfKoeQbr5uwCSxEDZgsFCsiiLPHnJxPpm3FGcXYMAKHaxx+WNz3fVzNWNZEtp14JAJ74VtLHZ61ppI9xv/JynX5QgmgxHDQSUB4JxyF4eWQeA56yFGURJBjUHWesyhS7p8eJs6OjWdS0603qwF9rfsk1GrVENbXegca9XE/bDrfJKbouvQuwkeQ8FMkSXgIcHHJwfCjysMGyOavFsglQkHnTVOVFU4W1cIpYuDBJnE4wigoAOmtrcB8JWvJOM8Xk1N0k6w2xGyzmxc5azlvNVN+Me7G1As1HAM6t4SwAehwahgkOu2TQYMK8cSp5SeYJuZli54w4UWEfKYTLRVV1Lnqs6CpZ0JTFjd2xzL3iW9Xmb2yiSpwDn+jcXAogEkYpQjjLI1QNjuMuA+Bcxo1ThKlwChkh6QWTZQyJ376YTKcwRf6W4JNzE/MLV6A6MqOpx93iXIr36H1a8zc1yTfJ3zaO8qGAGCrYIUIMhUt3lIejFs5OBtPGqd8ZCycLCVQwWYEyoJKIWZ8pin4Zh6+yb+TleeHNq2RCYxMaKr9R31e/Qovebpa3iWirIsdBwBwcAh8iIIYTnMtaOdfCOG8xGAumHIkGjNSGTMFu3MB5JktwbfJf0+l88XvkwA2+5dA1si+5QkaAGNH0dmVddIXyilvlH5qr5u8ACwNMmHSlwQCS8orDTjJgHiAUEANyrBW1YZKIQo21ZMOT8iPi1DkHZa9soGg0ZRn/qACi4d8nPp61ooFOnO2Q53B9MhsTGiRhnNIHkaNskIzZtYSjNLTAEJWf+YgCgfIniej8SYSaFsdczxT2wmn0Zd1Z+TGx4sNW/IFcoSg0V7rsgemsKXGN9y7/oFl9UDccwuUcAZBQFqBCAajjsoHwgYALVSodMANfdWODRq6/pw0iSHiUx/kkrql6/j3isQ8WU0NbE365CHpicxNZci7TyD/cIAB55wz3xBZ+jYuutTVSx6cPSwhn2QDhLLsbU7obMCrmmqMMeSni0rvbK7b3Vf/wR66/5/1IAClNFJ2xd22iGLNpJuX/Zwc1tePzDA2Xf9BCk5fV4w/gMkUCxlu2RZdxWetpGfbw3ha85mJFHrUdMiqo0v5wKQDC3eIccpb23yvheEWsTZ8LgPYRgBixDjDrJiowOHLyridu+RXln9pBDdeacMmIjld0UO7+Fnrhras0r6CB5kK/33mVig624n7tkHt4754zW+l0yTjRLgH6sQAjXesXbmF6/chV3P9RjWcwBCUMjADEQYYY8TpDZcAz2Gm4rGWI4RDDso8unEHz9+SIw5Un5U3fjh+nPKXKOiddgOrwccQ/Ynl9caWCHsfel99OE43FPCGG6AuIvu6YHCUQx3BnCY6V9P10frZf55MHn8FB3YauSntq+LqMNgDQ8FwJBJgJXrGClnku4F+fKCz4gfvgrudox2fv09d15zEtp9TXdefon1/so9lvP0WW/CxKzE8RlXtxf5X0YQGkDwA9scw7497UXhy8KG5k1+uf3wTY+5vCX0suHbZ2gmtY7gQBB4zSsNx04lxLHvNySB5Hzp4ucMtwLI+PyE0Ta3fiu7wkBJPpDZAQQITIXMbF8GKuBcu47r1eZfend7/1c5u+v456ACevjliTTizdUErXhHTdnF0pzX0ctTS1R++dVjBOXN7XB0DBLEBBxTJmKI5l7ijuxard8Lz/Qxrn5uUXFewX9sr4pUPXcBMpNNLNV8NXp4mhcHVcQ3jX2JG795tzk0Xxv/CBW9yLBSB4SU/EUuSUHgQwKXF+Z1DOhLiuP/wwySc0MCRidfpGbiQbX6dUd035Ku9jnfvD5b5U8czmGHF1vxsoyC1yHGAPFMoZLpAc+4M2Wod1uc2HSD5dfNCgcOiqVDRMFeFwbqobKwDAybo+Juu8X9VE4uvx4vju/tRxgEEAwC6hZKzyAwGoBSAOKAz0M9zewyP36j4woOegl+JzhqxIqRmyMkVokVd8vVbIY/L48FVJ4tXtI6hlP0P0AEAP7f7kPOAvHPv9MTE/p/OAX9W5HX5LY4bd1Vu3vbPlGxns2+f+yDlhf0k4CAARBoCwlckKZgV7sgiTQn15MmopFL4ymbLy4sSJ3fhskzB+DMNQMgYU3Lf98i7f0vyF3e7PsN/10x8HB8T1Mw1ZnrIYIGcAIhjG7YOXJYnBDMnx8iSKXJlIef8YQi37GMgXcNA+6ch92qFy54GAp2endbn++ctPXT6DA30D4weYAPIotHfwsuR2D6BbAJyYa6crH/Il9BGOfT7au7fB38flnTs/q1uEPbJr53OXn2uF5owNxSWdBagCwJ0CbCucdr2FXygHun/n2N/9iHO/T56juOu8s28EBemX3eEyGP4HrLauaaXfYekAAAAASUVORK5CYII=" InformativeScreenshot="3ec83a4a7f9ce12dc7b0d686f62afe93.png" Selector="&lt;html app='chrome.exe' htmlwindowname='_afr_init_' title='*Cloud Sign In*' /&gt;" Url="[in_OracleFusionURL]" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

@@ -1,0 +1,818 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property Name="in_dt_CompanyList" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_OracleUserID" Type="InArgument(x:String)" />
+    <x:Property Name="in_OraclePassword" Type="InArgument(ss:SecureString)" />
+    <x:Property Name="io_dt_ReportTracker" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="io_dt_GLReportRef" Type="InOutArgument(sd:DataTable)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="io_Config" Type="InOutArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1032,8844</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="617.6,8739.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:DateTime" Name="date_Start" />
+      <Variable x:TypeArguments="s:DateTime" Name="date_End" />
+      <Variable x:TypeArguments="x:String" Name="str_BUWorkingFolder" />
+      <Variable x:TypeArguments="x:Boolean" Name="bool_isFileExist" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_CheckGL" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_ReportTracker" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_GLTracker" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="dict_OracleReport" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_BUGL" />
+      <Variable x:TypeArguments="x:String" Name="str_SDRecFilePath" />
+      <Variable x:TypeArguments="x:Int32" Name="int_OutputSTotalPos" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="dict_ValuePosition" />
+      <Variable x:TypeArguments="x:String" Name="str_BusinessNature" />
+      <Variable x:TypeArguments="x:String" Name="str_SectorEmail" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_CheckEmail" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_BUDetails" />
+      <Variable x:TypeArguments="x:Int32" Name="int_ExportTimeout" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_OutputRec" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SDAnalysisReport" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>SSSSSSSSSSSFDDSXCDSFEFDXCDSFXCFDHHJUKYGREDF4785247858m.SpecificContent(&quot;BU&quot;).ToString.Trim]" WorkbookPath="[Path.Combine(io_Config(&quot;Master_FolderPath&quot;).ToString,io_Config(&quot;CompanySettings_Filename&quot;).ToString)]">
+        <ui:ReadRange.Range>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value="" />
+          </InArgument>
+        </ui:ReadRange.Range>
+      </ui:ReadRange>
+    </Sequence>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_22" Level="Info" Message="[&quot;Process: If io_dt_GLReportRef does not have column with the BU code &quot;]" />
+    <If sap2010:Annotation.AnnotationText="This additional column is to track downloaded GL and subledger account analysis report (dt_GLReportRef)" Condition="[Not io_dt_GLReportRef.Columns.Contains(in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim)]" DisplayName="If io_dt_GLReportRef does not have column with the BU code" sap:VirtualizedContainerService.HintSize="555.2,575.2" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Add BU data column" sap:VirtualizedContainerService.HintSize="449.6,341.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="[in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim]" DataTable="[io_dt_GLReportRef]" DisplayName="Add Data Column io_dt_GLReportRef" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" />
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim row As DataRow&#xA;For Each row In io_dt_GLReportRef.Rows&#xA;&#x9;row(in_BUCode) = &quot;N&quot;&#xA;Next row" DisplayName="Invoke code to update new data column" sap:VirtualizedContainerService.HintSize="387.2,164.8" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+            <ui:InvokeCode.Arguments>
+              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_GLReportRef">[io_dt_GLReportRef]</InOutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_23" Level="Info" Message="[&quot;Process: If io_dt_ReportTracker does not have column with the BU code&quot;]" />
+    <If sap2010:Annotation.AnnotationText="This additional column is to track downloaded SD_Report, TB, SDPay_GL, SDExp_GL(dt_ReportTracker)" Condition="[Not io_dt_ReportTracker.Columns.Contains(in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim)]" DisplayName="If io_dt_ReportTracker does not have column with the BU code" sap:VirtualizedContainerService.HintSize="555.2,575.2" sap2010:WorkflowViewState.IdRef="If_17">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Add BU data column" sap:VirtualizedContainerService.HintSize="449.6,341.6" sap2010:WorkflowViewState.IdRef="Sequence_30">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeDFWESAFEDSWEWQaqdss"387.2,164.8" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+            <ui:InvokeCode.Arguments>
+              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_ReportTracker">[io_dt_ReportTracker]</InOutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+            </ui:InvokeCode.Arguments>
+          </ui:InvokeCode>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Info" Message="[&quot;Process: Create Working Folder&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Check if working folder for BU exists. If not, create the working folder which is put inside working folder path defined in Config file with the following convenon: &lt;BU code &gt;\&lt;yyyy-yy_QQ&gt;" DisplayName="Invoke Create Working Folder" sap:VirtualizedContainerService.HintSize="555.2,173.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Utilities\Func_Util-CreateWorkingFolder.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+        <InArgument x:TypeArguments="s:DateTime" x:Key="in_StartDate">[date_Start]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_WorkingFolder">[io_Config("WorkingFolder_FolderPath").ToString]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_BUWorkingFolder">[str_BUWorkingFolder]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Quarter">[in_TransactionItem.SpecificContent("Quarter").ToString.Trim]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_FinancialYear">[in_TransactionItem.SpecificContent("FinancsesadegfyhgyghgfialYear").ToString.Trim]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;Process: Going to Download Reports&quot;]" />
+    <If Condition="[io_dt_ReportTracker.Rows(0).Item(in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim).ToString.Trim = &quot;N&quot;]" DisplayName="Only proceed to Receipt Register with Stamp Duty download if report not yet downloaded" sap:VirtualizedContainerService.HintSize="555.2,646.4" sap2010:WorkflowViewState.IdRef="If_7">
+      <If.Then>
+        <TryCatch DisplayName="Try Catch Download Receipt Register with Stamp Duty Revenue Report" sap:VirtualizedContainerService.HintSize="486.4,456.8" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+          <TryCatch.Try>
+            <Sequence sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_39">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.VftgvbgfiewState>
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Download Receipt Register with Stamp Duty" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_27" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-DownloadReceiptRegisterWithStampDuty.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_OracleUserID">[in_OracleUserID]</InArgument>
+                  <InArgument x:TypeArguments="ss:ggrgredftgdfctionary(x:String, x:Object)" x:Key="in_Config">[io_Config]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_BUWorkingFolder">[str_BUWorkingFolder]</InArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+                  <InArgument x:TypeArguments="s:DateTime" x:Key="in_StartDate">[Datetime.ParseExact(in_TransactionItem.SpecificContent("QuarterStartDate").ToString,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                  <InArgument x:TypeArguments="s:DateTime" x:Key="in_EndDate">[Datetime.ParseExact(in_TransactionItem.SpecificContent("QuarterEndDate").ToString,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                  <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">[Convert.ToInt32(in_TransactionItem.SpecificContent("RunNumber").ToString)]</InArgument>
+                  <InOutArgument x:TypeArguments="x:Int32" x:Key="io_ExportTimeout">[int_ExportTimeout]</InOutArgument>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Download_RR">[io_dt_ReportTracker.Rows(0).Item(in_TransactionItem.SpecificContent("BU").ToString.Trim).ToString.Trim]</InArgument>
+                </ui:InvokeWorkflowFile.Arguments>
+              </ui:InvokeWorkflowFile>
+            </Sequence>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="452.8,22.4" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="ror, take screenshot and kill process" sap:VirtualizedContainerService.HintSize="449.6,532.8" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[&quot;Receipt Register with Stamp Duty Error: &quot;+exception.Message+Environment.NewLine+&quot;Source: &quot;+exception.Source]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Take Screenshot" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_22" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[io_Config("Screenshot_FolderPath").ToString]</InArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath" />
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ModuleName">Oracle-DownloadSDReport</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                  <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Google Chrome" sap:VirtualizedContainerService.HintSize="387.2,134.4" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="CHROME" />
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+          <TryCatch.Finally>
+            <Sequence DisplayName="Check download result" sap:VirtualizedContainerService.HintSize="593.6,747.2" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Reset isFileExist" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_13">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[bool_isFileExist]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:PathExists DisplayName="OutputS exists check" Exists="[bool_isFileExist]" sap:VirtualizedContainerService.HintSize="531.2,90.4" sap2010:WorkflowViewState.IdRef="PathExists_5" Path="[Path.Combine(str_BUWorkingFolder, _&#xA;io_Config(&quot;ReceiptRegisterReport_Name&quot;).ToString.Trim+&quot;_&quot;+in_TransactionItem.SpecificContent(&quot;RunNumber&quot;).ToString+&quot;.xlsx&quot;)]" PathType="File" />
+              <If Condition="[bool_isFileExist]" DisplayName="Update Report Tracker based on checking SD_Report" sap:VirtualizedContainerService.HintSize="531.2,383.2" sap2010:WorkflowViewState.IdRef="If_8">
+                <If.Then>
+                  <Sequence DisplayName="File exist" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Update report tracker - exist" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_14">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Object">[io_dt_ReportTracker.Rows(0).Item(in_TransactionItem.SpecificContent("BU").ToString.Trim)]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Object">["Y"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+              </If>
+            </Sequence>
+          </TryCatch.Finally>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_18" Level="Info" Message="[&quot;Process: Going to Download Trial Balance Report&quot;]" />
+    <If Condition="[io_dt_ReportTracker.Rows(1).Item(in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim).ToString.Trim = &quot;N&quot;]" DisplayName="Only proceed to Trial Balance Report download if report not yet downloaded" sap:VirtualizedContainerService.HintSize="555.2,601.6" sap2010:WorkflowViewState.IdRef="If_13">
+      <If.Then>
+        <TryCatch DisplayName="Try Catch Download Trial Balance Report" sap:VirtualizedContainerService.HintSize="436.8,412" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+          <TryCatch.Try>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Complete process of Trial Balance Report download in Oracle Fusion" DisplayName="Invoke Download Trial Balance Report" sap:VirtualizedContainerService.HintSize="378.4,157.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-DownloadTrialBalanceReport.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_OracleUserID">[in_OracleUserID]</InArgument>
+                <InArgument x:TypeArguments="ss:SecureString" x:Key="in_OraclePassword">[in_OraclePassword]</InArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[io_Config]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_BUWorkingFolder">[str_BUWorkingFolder]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="in_StartDate">[Datetime.ParseExact(in_TransactionItem.SpecificContent("QuarterEndDate").ToString,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="in_EndDate">[Datetime.ParseExact(in_TransactionItem.SpecificContent("QuarterEndDate").ToString,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">[Convert.ToInt32(in_TransactionItem.SpecificContent("RunNumber").ToString)]</InArgument>
+                <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_CompanyList">[in_dt_CompanyList]</InArgument>
+                <InOutArgument x:TypeArguments="x:Int32" x:Key="io_ExportTimeout">[int_ExportTimeout]</InOutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Download_TB">[io_dt_ReportTracker.Rows(1).Item(in_TransactionItem.SpecificContent("BU").ToString.Trim).ToString.Trim]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="403.2,22.4" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Log error, take screenshot and kill process" sap:VirtualizedContainerService.HintSize="449.6,532.8" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Error" Message="[&quot;Trial Balance Report Error: &quot;+exception.Message+Environment.NewLine+&quot;Source: &quot;+exception.Source]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Take Screenshot" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[io_Config("Screenshot_FolderPath").ToString]</InArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath" />
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ModuleName">Oracle-DownloadTrialBalanceReport</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                  <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Google Chrome" sap:VirtualizedContainerService.HintSize="387.2,134.4" sap2010:WorkflowViewState.IdRef="KillProcess_3" ProcessName="CHROME" />
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+            <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="403.2,22.4" sap2010:WorkflowViewState.IdRef="Catch`1_8">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Throw Business Rule Exception" sap:VirtualizedContainerService.HintSize="449.6,444" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_24" Level="Error" Message="[&quot;BUSINESS EXCEPTION: Trial Balance Report &quot; +exception.Message+&quot;&lt;br&gt;&quot; +&quot;Excemption Source: &quot; +exception.Source]" />
+                  <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Google Chrome" sap:VirtualizedContainerService.HintSize="387.2,134.4" sap2010:WorkflowViewState.IdRef="KillProcess_4" ProcessName="CHROME" />
+                  <Rethrow DisplayName="Rethrow BE" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+          <TryCatch.Finally>
+            <Sequence DisplayName="Check download result" sap:VirtualizedContainerService.HintSize="593.6,747.2" sap2010:WorkflowViewState.IdRef="Sequence_24">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Reset isFileExist" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_19">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[bool_isFileExist]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:PathExists DisplayName="TBN exists check" Exists="[bool_isFileExist]" sap:VirtualizedContainerService.HintSize="531.2,90.4" sap2010:WorkflowViewState.IdRef="PathExists_7" Path="[Path.Combine(str_BUWorkingFolder, _&#xA;io_Config(&quot;TBReport_Name&quot;).ToString.Trim+&quot;_&quot;+in_TransactionItem.SpecificContent(&quot;RunNumber&quot;).ToString+&quot;.xlsx&quot;)]" PathType="File" />
+              <If Condition="[bool_isFileExist]" DisplayName="Update Report Tracker based on checking TB" sap:VirtualizedContainerService.HintSize="531.2,383.2" sap2010:WorkflowViewState.IdRef="If_11">
+                <If.Then>
+                  <Sequence DisplayName="File exist" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Update report tracker - exist" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_20">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Object">[io_dt_ReportTracker.Rows(1).Item(in_TransactionItem.SpecificContent("BU").ToString.Trim)]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Object">["Y"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+              </If>
+            </Sequence>
+          </TryCatch.Finally>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <ui:FilterDataTable sap2010:Annotation.AnnotationText="Check if there is any N value" DataTable="[io_dt_GLReportRef]" DisplayName="Filter io_dt_GLReportRef" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="555.2,193.6" sap2010:WorkflowViewState.IdRef="FilterDataTable_1" OutputDataTable="[dt_CheckGL]" SelectColumnsMode="Keep">
+      <ui:FilterDataTable.Filters>
+        <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+          <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
+            <ui:FilterOperationArgument.Column>
+              <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+            </ui:FilterOperationArgument.Column>
+            <ui:FilterOperationArgument.Operand>
+              <InArgument x:TypeArguments="x:String">["N"]</InArgument>
+            </ui:FilterOperationArgument.Operand>
+          </ui:FilterOperationArgument>
+        </scg:List>
+      </ui:FilterDataTable.Filters>
+      <ui:FilterDataTable.SelectColumns>
+        <scg:List x:TypeArguments="InArgument" Capacity="4">
+          <x:Null />
+        </scg:List>
+      </ui:FilterDataTable.SelectColumns>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:FilterDataTable>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_19" Level="Info" Message="[&quot;Process: Going to Download GL Analysis Report&quot;]" />
+    <If Condition="[io_dt_ReportTracker.Rows(2).Item(in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim).ToString.Trim = &quot;N&quot; _&#xA;Or io_dt_ReportTracker.Rows(3).Item(in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim).ToString.Trim = &quot;N&quot;]" DisplayName="Only proceed to Stamp Duty Payable &amp; Expense Report download if report not yet downloaded" sap:VirtualizedContainerService.HintSize="555.2,769.6" sap2010:WorkflowViewState.IdRef="If_22">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <TryCatch DisplayName="Try Catch Download Stamp Duty Payable &amp; Expense Report" sap:VirtualizedContainerService.HintSize="520,578.4" sap2010:WorkflowViewState.IdRef="TryCatch_9">
+          <TryCatch.Try>
+            <If Condition="[dt_CheckGL.Rows.Count &gt; 0]" DisplayName="If there is any N value" sap:VirtualizedContainerService.HintSize="483.2,347.2" sap2010:WorkflowViewState.IdRef="If_14">
+              <If.Then>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Complete process of General Ledger and Subledger Account Analysis Report download in Oracle Fusion" DisplayName="Invoke Download GL analysis Report" sap:VirtualizedContainerService.HintSize="378.4,157.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-DownloadGLAnalysisReport.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_OracleUserID">[in_OracleUserID]</InArgument>
+                    <InArgument x:TypeArguments="ss:SecureString" x:Key="in_OraclePassword">[in_OraclePassword]</InArgument>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[io_Config]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_BUWorkingFolder">[str_BUWorkingFolder]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+                    <InArgument x:TypeArguments="s:DateTime" x:Key="in_StartDate">[Datetime.ParseExact(in_TransactionItem.SpecificContent("QuarterStartDate").ToString,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                    <InArgument x:TypeArguments="s:DateTime" x:Key="in_EndDate">[Datetime.ParseExact(in_TransactionItem.SpecificContent("QuarterEndDate").ToString,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                    <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">[Convert.ToInt32(in_TransactionItem.SpecificContent("RunNumber").ToString)]</InArgument>
+                    <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_CompanyList">[in_dt_CompanyList]</InArgument>
+                    <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_GLReportRef">[io_dt_GLReportRef]</InOutArgument>
+                    <InOutArgument x:TypeArguments="x:Int32" x:Key="io_ExportTimeout">[int_ExportTimeout]</InOutArgument>
+                    <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_BUGL">[dt_BUGL]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InvokeWorkflowFile>
+              </If.Then>
+            </If>
+          </TryCatch.Try>
+          <TryCatch.Catches>
+            <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="486.4,22.4" sap2010:WorkflowViewState.IdRef="Catch`1_10">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ActivityAction x:TypeArguments="s:Exception">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Log error, take screenshot and kill process" sap:VirtualizedContainerService.HintSize="449.6,532.8" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_42" Level="Error" Message="[&quot;Stamp Duty Report Error: &quot;+exception.Message+Environment.NewLine+&quot;Source: &quot;+exception.Source]" />
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Take Screenshot" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_29" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[io_Config("Screenshot_FolderPath").ToString]</InArgument>
+                      <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath" />
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ModuleName">Oracle-DownloadSDGLReport</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                  <ui:KillProcess AppliesTo="{x:Null}" ContinueOnError="{x:Null}" Process="{x:Null}" DisplayName="Kill Google Chrome" sap:VirtualizedContainerService.HintSize="387.2,134.4" sap2010:WorkflowViewState.IdRef="KillProcess_5" ProcessName="CHROME" />
+                </Sequence>
+              </ActivityAction>
+            </Catch>
+          </TryCatch.Catches>
+          <TryCatch.Finally>
+            <Sequence DisplayName="Check download result" sap:VirtualizedContainerService.HintSize="593.6,1422.4" sap2010:WorkflowViewState.IdRef="Sequence_45">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Reset isFileExist" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_31">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[bool_isFileExist]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:PathExists DisplayName="SDPay_GL exists check" Exists="[bool_isFileExist]" sap:VirtualizedContainerService.HintSize="531.2,90.4" sap2010:WorkflowViewState.IdRef="PathExists_9" Path="[Path.Combine(str_BUWorkingFolder, _&#xA;io_Config(&quot;StampDutyGLReport_PayableName&quot;).ToString.Trim+&quot;_&quot;+in_TransactionItem.SpecificContent(&quot;RunNumber&quot;).ToString+&quot;.xlsx&quot;)]" PathType="File" />
+              <If Condition="[bool_isFileExist]" DisplayName="Update Report Tracker based on checking SDPay_GL" sap:VirtualizedContainerService.HintSize="531.2,383.2" sap2010:WorkflowViewState.IdRef="If_20">
+                <If.Then>
+                  <Sequence DisplayName="File exist" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Update report tracker - exist" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_32">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Object">[io_dt_ReportTracker.Rows(2).Item(in_TransactionItem.SpecificContent("BU").ToString.Trim)]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Object">["Y"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <Assign DisplayName="Reset isFileExist" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_33">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[bool_isFileExist]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:PathExists DisplayName="SDExp_GL exists check" Exists="[bool_isFileExist]" sap:VirtualizedContainerService.HintSize="531.2,90.4" sap2010:WorkflowViewState.IdRef="PathExists_10" Path="[Path.Combine(str_BUWorkingFolder, _&#xA;io_Config(&quot;StampDutyGLReport_ExpenseName&quot;).ToString.Trim+&quot;_&quot;+in_TransactionItem.SpecificContent(&quot;RunNumber&quot;).ToString+&quot;.xlsx&quot;)]" PathType="File" />
+              <If Condition="[bool_isFileExist]" DisplayName="Update Report Tracker based on checking SDExp_GL" sap:VirtualizedContainerService.HintSize="531.2,383.2" sap2010:WorkflowViewState.IdRef="If_21">
+                <If.Then>
+                  <Sequence DisplayName="File exist" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_44">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Update report tracker - exist" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_34">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Object">[io_dt_ReportTracker.Rows(3).Item(in_TransactionItem.SpecificContent("BU").ToString.Trim)]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Object">["Y"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </If.Then>
+              </If>
+            </Sequence>
+          </TryCatch.Finally>
+        </TryCatch>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Update max download waiting time" sap:VirtualizedContainerService.HintSize="555.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_28">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Object">[io_Config("FileDownload_MaxWaiting")]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Object">[int_ExportTimeout]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Trace" Message="[&quot;Download wait time: &quot;+int_ExportTimeout.ToString]" />
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_20" Level="Info" Message="[&quot;Process: Going to Check if all reports have been successfully downloaded&quot;]" />
+    <Sequence DisplayName="Check if all reports have been successfully downloaded" sap:VirtualizedContainerService.HintSize="555.2,1056" sap2010:WorkflowViewState.IdRef="Sequence_25">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="x:String" Name="dict_ReportSettings" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:FilterDataTable DataTable="[io_dt_ReportTracker]" DisplayName="Filter io_dt_ReportTracker to check if there is any N" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="483.2,162.4" sap2010:WorkflowViewState.IdRef="FilterDataTable_2" OutputDataTable="[dt_ReportTracker]" SelectColumnsMode="Keep">
+        <ui:FilterDataTable.Filters>
+          <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+            <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
+              <ui:FilterOperationArgument.Column>
+                <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+              </ui:FilterOperationArgument.Column>
+              <ui:FilterOperationArgument.Operand>
+                <InArgument x:TypeArguments="x:String">["N"]</InArgument>
+              </ui:FilterOperationArgument.Operand>
+            </ui:FilterOperationArgument>
+          </scg:List>
+        </ui:FilterDataTable.Filters>
+        <ui:FilterDataTable.SelectColumns>
+          <scg:List x:TypeArguments="InArgument" Capacity="4">
+            <x:Null />
+          </scg:List>
+        </ui:FilterDataTable.SelectColumns>
+      </ui:FilterDataTable>
+      <If Condition="[dt_ReportTracker.Rows.Count &gt; 0]" DisplayName="If there is any N in io_dt_ReportTracker, throw system exception" sap:VirtualizedContainerService.HintSize="483.2,249.6" sap2010:WorkflowViewState.IdRef="If_15">
+        <If.Then>
+          <Throw DisplayName="Throw Exception Not all reports are downloaded" Exception="[New SystemException(&quot;One of the following report is not successfully downloaded from Oracle Fusion (Aitken Spence Receipt Register with Stamp Duty, Trial Balance Report, Stamp Duty Payable &amp; Expense Report)&quot;)]" sap:VirtualizedContainerService.HintSize="200,24.8" sap2010:WorkflowViewState.IdRef="Throw_1" />
+        </If.Then>
+      </If>
+      <ui:FilterDataTable DataTable="[io_dt_GLReportRef]" DisplayName="Filter io_dt_GLReportRef to check if there is any N" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="483.2,162.4" sap2010:WorkflowViewState.IdRef="FilterDataTable_3" OutputDataTable="[dt_GLTracker]" SelectColumnsMode="Keep">
+        <ui:FilterDataTable.Filters>
+          <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+            <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
+              <ui:FilterOperationArgument.Column>
+                <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+              </ui:FilterOperationArgument.Column>
+              <ui:FilterOperationArgument.Operand>
+                <InArgument x:TypeArguments="x:String">["N"]</InArgument>
+              </ui:FilterOperationArgument.Operand>
+            </ui:FilterOperationArgument>
+          </scg:List>
+        </ui:FilterDataTable.Filters>
+        <ui:FilterDataTable.SelectColumns>
+          <scg:List x:TypeArguments="InArgument" Capacity="4">
+            <x:Null />
+          </scg:List>
+        </ui:FilterDataTable.SelectColumns>
+      </ui:FilterDataTable>
+      <If Condition="[dt_GLTracker.Rows.Count &gt; 0]" DisplayName="If there is any N in io_dt_GLReportRef, throw system exception" sap:VirtualizedContainerService.HintSize="483.2,249.6" sap2010:WorkflowViewState.IdRef="If_16">
+        <If.Then>
+          <Throw DisplayName="Throw Exception Not all reports are downloaded" Exception="[New SystemException(&quot;One of the general ledger and subledger account analysis report is not successfully downloaded&quot;)]" sap:VirtualizedContainerService.HintSize="200,24.8" sap2010:WorkflowViewState.IdRef="Throw_2" />
+        </If.Then>
+      </If>
+    </Sequence>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="555.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_21" Level="Info" Message="[&quot;Process: Going to do Excel operation to verify and reconcile and compile&quot;]" />
+    <TryCatch DisplayName="Try Catch Excel Operation" sap:VirtualizedContainerService.HintSize="555.2,1616" sap2010:WorkflowViewState.IdRef="TryCatch_10">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Excel operation to verify and reconcile and compile" sap:VirtualizedContainerService.HintSize="449.6,1384.8" sap2010:WorkflowViewState.IdRef="Sequence_33">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:Double" Name="int_SDSum" />
+            <Variable x:TypeArguments="x:Int32" Name="int_SDCount" />
+            <Variable x:TypeArguments="x:Double" Name="int_TotalAmount" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:MultipleAssign DisplayName="Multiple Assign Dictionary for Excel Processing workflow" sap:VirtualizedContainerService.HintSize="387.2,99.2" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                <ui:AssignOperation sap:VirtualizedContainerService.HintSize="200,24.8" sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[dict_OracleReport]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" xml:space="preserve">[New Dictionary(Of String, Object) From {{"WorkingFolder",str_BUWorkingFolder}, _ 
+{"SD_Report",io_Config("ReceiptRegisterReport_Name").ToString.Trim}, _ 
+{"TB",io_Config("TBReport_Name").ToString.Trim}, _
+{"SDPay_GL",io_Config("StampDutyGLReport_PayableName").ToString.Trim}, _
+{"SDExp_GL",io_Config("StampDutyGLReport_ExpenseName").ToString.Trim}}]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+          </ui:MultipleAssign>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_25" Level="Info" Message="[&quot;Process: Going to Extract Data from Oracle Reports&quot;]" />
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Save the SD reconciliation report template to the working folder and rename it" DisplayName="Invoke Copy Template Report" sap:VirtualizedContainerService.HintSize="387.2,157.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_47" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Excel\Func_Excel-CopyTemplateReport.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_TemplateFolderPath">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="io_Config(&quot;Template_FolderPath&quot;).ToString.Trim" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_TemplateFilename">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="io_Config(&quot;SDRecTemplate_Filename&quot;).ToString.Trim" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WorkingFolderPath">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="str_BUWorkingFolder" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">
+                <mva:VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="convert.ToInt32(in_TransactionItem.SpecificContent(&quot;RunNumber&quot;).ToString)" />
+              </InArgument>
+              <OutArgument x:TypeArguments="x:String" x:Key="out_SDRecFilePath">
+                <mva:VisualBasicReference x:TypeArguments="x:String" ExpressionText="str_SDRecFilePath" />
+              </OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Quarter">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_TransactionItem.SpecificContent(&quot;Quarter&quot;).ToString.Trim" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_FinancialYear">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_TransactionItem.SpecificContent(&quot;FinancialYear&quot;).ToString.Trim" />
+              </InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="io_Config">
+                <mva:VisualBasicReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="io_Config" />
+              </InOutArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_CompanyList">
+                <mva:VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="in_dt_CompanyList" />
+              </InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Move TB, SD_Report, SDPay_GL and SDExp_GL sheet to SD Reconciliation report file" DisplayName="Invoke Insert Oracle Fusion Reports" sap:VirtualizedContainerService.HintSize="387.2,157.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_48" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Excel\Func_Excel-InsertOracleFusionReports.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_WorkingFolderPath">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="str_BUWorkingFolder" />
+              </InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_dict_OracleReport">
+                <mva:VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="dict_OracleReport" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">
+                <mva:VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="convert.ToInt32(in_TransactionItem.SpecificContent(&quot;RunNumber&quot;).ToString)" />
+              </InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SDRecFilePath">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="str_SDRecFilePath" />
+              </InArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SDReport">
+                <mva:VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="dt_SDAnalysisReport" />
+              </InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="io_Config">
+                <mva:VisualBasicReference x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="io_Config" />
+              </InOutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">
+                <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="in_TransactionItem.SpecificContent(&quot;BU&quot;).ToString.Trim" />
+              </InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Extract data from SD Report" DisplayName="Invoke Extract Data From SD Report" sap:VirtualizedContainerService.HintSize="387.2,144.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_49" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Excel\Func_Excel-ExtractDataFromSDReport.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_dict_OracleReport">[dict_OracleReport]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">[convert.ToInt32(in_TransactionItem.SpecificContent("RunNumber").ToString)]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SDRecFilePath">[str_SDRecFilePath]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="io_Config">[io_Config]</InOutArgument>
+              <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SDAnalysisReport">[dt_SDAnalysisReport]</OutArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Calculate Total Stamp Duty" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_70" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Excel\Func_Excel-CalculateTotalStampDuty.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SDRecFilePath">[str_SDRecFilePath]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="io_Config">[io_Config]</InOutArgument>
+              <OutArgument x:TypeArguments="x:Double" x:Key="out_int_SDSum">[int_SDSum]</OutArgument>
+              <OutArgument x:TypeArguments="x:Int32" x:Key="out_int_SDCount">[int_SDCount]</OutArgument>
+              <OutArgument x:TypeArguments="x:Double" x:Key="out_int_TotalAmount">[int_TotalAmount]</OutArgument>
+              <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SDAnalysisReport">[dt_SDAnalysisReport]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Func_Excel-InsertStampDutyData workflow" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_71" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Excel\Func_Excel-InsertStampDutyData.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SDRecFilePath">[str_SDRecFilePath]</InArgument>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="io_Config">[io_Config]</InOutArgument>
+              <InArgument x:TypeArguments="x:Double" x:Key="in_int_SDSum">[int_SDSum]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_int_SDCount">[int_SDCount]</InArgument>
+              <InArgument x:TypeArguments="x:Double" x:Key="in_int_TotalAmount">[int_TotalAmount]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Email SD Rec Files" sap:VirtualizedContainerService.HintSize="387.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_74" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Utilities\Func_Util-EmailSDRecFiles.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_BUCode">[in_TransactionItem.SpecificContent("BU").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[io_Config("RecOutput_EmailSubject").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[io_Config("RecOutput_EmailBody").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="s:DateTime" x:Key="in_StartDate">[date_Start]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_RecRecipientEmail">[io_Config("RecOutput_EmailTo").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_RecCCEmail">[io_Config("RecOutput_EmailCC").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Quarter">[in_TransactionItem.SpecificContent("Quarter").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_AccPeriod">[in_TransactionItem.SpecificContent("FinancialYear").ToString.Trim]</InArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[io_Config]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_RunNumber">[Convert.ToInt32(in_TransactionItem.SpecificContent("RunNumber").ToString)]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_str_BUWorkingFolder">[str_BUWorkingFolder]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_SDRecFilePath">[str_SDRecFilePath]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="452.8,22.4" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Log message and throw BE" sap:VirtualizedContainerService.HintSize="449.6,269.6" sap2010:WorkflowViewState.IdRef="Sequence_36">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Error" Message="[&quot;Excel processing error: &quot;+exception.Message+&quot; at Source &quot;+exception.Source]" />
+              <Throw DisplayName="Throw Business Exception Excel processing issue" Exception="[New BusinessRuleException(&quot;Excel processing error for &quot;+in_TransactionItem.Reference+&quot;: &quot;+exception.Message+&quot; at Source &quot;+exception.Source)]" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="Throw_3" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

@@ -1,0 +1,85 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Func_Oracle_ExportScheduledProcessReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ProcessID" Type="InArgument(x:String)" />
+    <x:Property Name="in_ReportName" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>gMessage_5" Level="Info" Message="[&quot;Func_Oracle_RepublishScheduledProcessReport: Going to Check Republish button appears&quot;]" />
+            <uix:NCheckState Exists="{x:Null}" sap2010:Annotation.AnnotationText="28-Apr-2022 v1.2.1: Selector updated with the ui change" DisplayName="Check Republish button appears" sap:VirtualizedContainerService.HintSize="952,767.2" sap2010:WorkflowViewState.IdRef="NCheckState_1">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="449.6,508" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Func_Oracle_RepublishScheduledProcessReport: Going to Click Republish button&quot;]" />
+                  <uix:NClick ClickType="Single" DisplayName="Click Republish button" sap:VirtualizedContainerService.HintSize="387.2,167.2" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://ehpc-test.fa.em2.oraclecloud.com/xmlpserver/schedule/historyDetails.jsp?tableOnly=true&amp;jobid=1317197" DesignTimeRectangle="271, 485, 16, 16" ElementType="Icon" FriendlyName="'IMG j1317197'" FullSelectorArgument="&lt;webctrl src='https://ehpc.fa.em2.oraclecloud.com:443/xmlpserver/schedule/hist*' tag='IFRAME' /&gt;&lt;webctrl tag='IMG' aaname='Republish Online' /&gt;" FuzzySelectorArgument="&lt;webctrl src='https://ehpc-test.fa.em2.oraclecloud.com:443/xmlpserver/schedule*' tag='IFRAME' /&gt;&lt;webctrl tag='IMG' type='' aaname='Republish Online' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGLSURBVDhPrZJbSwJBFMf99mW12pqFt1QSTMtS87JpeTfIS1BBfgAfVhQEAx9kX057Dsyw44wp4sPh/Odcfut/RpdlWTCfzwHzITQBVY19tct5CEZicHR2LgXO3KYz0rJKC5ZVMAzW2wUqWF4HscA+09uggmUnxBnrH/sPurNl1bJK72RZFZugSsuFkgHj8ZgGi2VDAGHcZbISiGnJ8kMuD61OF9weHY7tc63egFyhyGFYx/lGs8VnjEqVQyXLmE+8Pvj8+oaf0Qg03Q/mZMKBiWSK5hHWH37QHGrGkSyz7Kxv0855yTJqzJHYDbg1nbSmX4DxXKGZtn0deMY6RiAcpcw4kmUGRhtPpTJk8wXSWIvGE3RneA3V1xp0um+k2R7GRsvJ1D2vpzOPVMPXxYwwrONus9WmGuMIlq/tXzCbzeAyGKGHwb/MS60Op7b2B0KwWq3sXhi8vit47/WhNxiCx9ahaJx/QLDMtGma3B4GvuxyuaSZxeJX6k2nU74rWD6EFiwfQist768t+AMN72u/vuAfFgAAAABJRU5ErkJggg==" InformativeScreenshot="0bfce1a8fa7e040d61e7b062f1190160.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='wpcc8tq49' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="FuzzySelector, Image">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="117, 486, 54, 14" ElementType="Text" FriendlyName="'XML Data'" FullSelectorArgument="&lt;webctrl src='https://ehpc-test.fa.em2.oraclecloud.com:443/xmlpserver/schedule*' tag='IFRAME' /&gt;&lt;webctrl tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl src='https://ehpc-test.fa.em2.oraclecloud.com:443/xmlpserver/schedule*' tag='IFRAME' /&gt;&lt;webctrl tag='LABEL' type='' aaname='XML Data' check:text='XML Data' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADoAAAASCAYAAAAKRM1zAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHySURBVFhH7Zc7ksMgDIZzQ5+FGe7hhmO45Aquqd3T+gJuWD1BEGezs+PKSaEJVgRIvz5w8tj3vRzHQXbn8eNdwF3GVOjovOP409DdSvRTmSZflk0CcixuAp+PJR+5LA6/RwtlrYukMpOP4zbw5+j7dWSj57GZa8zH/CJ+HGPOoaRfY9q4obstxeNmlPBYeJZntpBkERCD5si8DOtsi6N5Mb9LIJWA8+a1+deZ1vpLsSngvjMV+irGjjt011kKCYGTD0mCW+EOOouJoF+L8vidW6hQ7qijQnnuqwRWLhT2eM6hdYoLUmM/76s+2UsJFHPLZvZ6unUtThZRRTeACPBJRUmX54U//4tuFZP9nVAJBBcBayES3wvCjVDSWJw+h4aubFQV7BJQdAEV3JwW4Y74mFiEK9AF/5lQShqZxJ+ia4/SkEN/68oZUUOFeBFFF7osZ5nxRuVFhIvQtUJVRCmmj+dClToRTfY9y8Ggq13DAJmo2Bh0Ux3z86oiXIRu61Qv4BjfoSsNUnTPcqjoqnp643GwHmqDLsT2eEvhV6ArtGgOtmuazym6cn75ktR75gxdZbuqhwH2FWPQxXg6p4MIHboY21t9JdX1BcXButtSX3lkjm93IUdzQMO1q/hg3nMO7eh9f+veb/z9m3a38Yege5QfU7tIle38mycAAAAASUVORK5CYII=" SearchSteps="FuzzySelector, Image" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="387.2,52.8" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                    <ui:CommentOut.Body>
+                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="449.6,316" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NKeyboardShortcuts DelayBetweenShortcuts="{x:Null}" ActivateBefore="True" ClickBeforeMode="None" DisplayName="Press Tab 3x + Enter to select Republish button" sap:VirtualizedContainerService.HintSize="387.2,204" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" Shortcuts="[d(hk)][k(tab)][u(hk)][d(hk)][k(tab)][u(hk)][d(hk)][k(tab)][u(hk)][d(hk)][k(enter)][u(hk)]">
+                          <uix:NKeyboardShortcuts.Target>
+                            <uix:TargetAnchorable BrowserURL="https://ehpc-test.fa.em2.oraclecloud.com/fscmUI/faces/FuseWelcome?_afrLoop=8810496241161154&amp;_afrWindowMode=0&amp;_afrWindowId=18c3qf2mrd&amp;_adf.ctrl-state=35awak7yo_1&amp;_afrFS=16&amp;_afrMT=screen&amp;_afrMFW=1920&amp;_afrMFH=969&amp;_afrMFDW=1920&amp;_afrMFDH=1080&amp;_afrMFC=8&amp;_afrMFCI=0&amp;_afrMFM=0&amp;_afrMFR=96&amp;_afrMFG=0&amp;_afrMFS=0&amp;_afrMFO=0" DesignTimeRectangle="29, 701, 49, 18" FriendlyName="'Output'" FullSelectorArgument="&lt;webctrl tag='H2' aaname='Output' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H2' aaname='Output' type='' check:text='Output' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADUAAAAWCAYAAABg3tToAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFCSURBVFhH7ZThEYMgDIW7k2sxCtMwCms4REpC0CSi1Bbt2fru+CGE8L4QfMAP6oa6iv4JKoIfBhjk8JHX9it6B2Hkj44ag4OarSVU9AThlIsRgkM4n3B3ivIdADUGcMlnG2ojEBV9AnMhIe7Qt6Gapm0iMmxuT8Rge8gWptun9QQZc1xZ0+Zy++s57hac5G6ahg6UUHmTbjsrE9OAItmb4nU1xyZnbw0o+jTnCAmonOgVqCnxB1D2HN0ll4QS30UqVzeovOmc9jsNCvPKFqioargPVP6pHAC1FYhaQFvDKJprQa28qXlT5Snkuf1QKDalE3KVVm5ljuWD5WErUGpuURw+TxSQoHHfW1Ck2dw0artRXIQ80JhtnVIQzlHMhAJX9nH4JO0BC6dvU4CaJ7MCdaA2KtxLN1QX/STUCbqhriGAJ2czq+zxX0giAAAAAElFTkSuQmCC" InformativeScreenshot="e37f2ff648204bb3dfceaf2482f7e6be.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='mufz18i62' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="Selector, FuzzySelector, Image" WaitForReadyArgument="Complete">
+                              <uix:TargetAnchorable.Anchors>
+                                <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                  <uix:Target DesignTimeRectangle="29, 637, 27, 18" FriendlyName="'Log'" FullSelectorArgument="&lt;webctrl tag='H2' aaname='Log' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H2' aaname='Log' type='' check:text='Log' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAB8AAAAWCAYAAAA4oUfxAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADHSURBVEhL7ZPtEYMwCEC7E2sxCtNklKyRIagCKsG012pjftR3lzvz+QCTBw/klg+hkmcCBkxcrN+bWy58Ki8JGWBaaw1T3FE44TYPlLRP2eaVr+WyBpBXX0mMVQAmXkUukFNyE4UzrBLEMpxp+16wfefkcrDLesEF1T4jVkM5IA9ZzVwnf5W5jveTD/3nE7Lm4G2PT3IvnyNsNL8xvvNYCS/UvVn6b+X9yEyNIH8u16rUl7K6E44ume9/X+N5TlxU9jb/Kmd+Agx4zzcipOCOAAAAAElFTkSuQmCC" SearchSteps="Selector, FuzzySelector, Image" />
+                                </scg:List>
+                              </uix:TargetAnchorable.Anchors>
+                            </uix:TargetAnchorable>
+                          </uix:NKeyboardShortcuts.Target>
+                        </uix:NKeyboardShortcuts>
+                      </Sequence>
+                    </ui:CommentOut.Body>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:CommentOut>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="449.6,140" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Throw DisplayName="Throw Exception: Report details not detected" Exception="[New Exception(in_ReportName+&quot; process ID &quot;+in_ProcessID+&quot; details is not detected&quot;)]" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="https://ehpc.fa.em2.oraclecloud.com/xmlpserver/schedule/historyDetails.jsp?tableOnly=true&amp;jobid=1403706" DesignTimeRectangle="399, 642, 24, 24" ElementType="Icon" FriendlyName="'IMG j1403706'" FullSelectorArgument="&lt;webctrl src='https://ehpc*.fa.em2.oraclecloud.com:443/xmlpserver/schedule/hist*' tag='IFRAME' /&gt;&lt;webctrl tag='IMG' /&gt;" FuzzySelectorArgument="&lt;webctrl src='https://ehpc.fa.em2.oraclecloud.com:443/xmlpserver/schedule/hist*' tag='IFRAME' /&gt;&lt;webctrl tag='IMG' type='' aaname='Republish Online' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAATvSURBVEhLrVZZW1pZEPTfzyRxAWQREFDcw7ijiCwqgoC4r4nLjBGNCqiMu089Ve3cDJGbb3zw4ci53OZUd3VVHxuq1arc3d3J8/OzPD096Z7fcc/18PCgz+8V08AXt7e3cn9//+PFzc2N/uDx8VEPeM+YBmNzfX2tQUaGzIYHcP+eMQ3ccDGIL5eWV8XdHpCPLa3yW6PFdE1G43rwRCQq2dyi/u71OQQ3QAloxDTwwciIQbnFgljsbfKh2WYKxkXA84sLGQgNydBoWNY3NqVcrvx0Ds/lp5EEn7lUNNzwBYMz2bwpSO2KTCfkuHgi7R3dYnd55Y+hEfm6ty+Xl5c/zmEvzehVSglolJzNF0xBatdULIkKS+LxB5V6m9ODSsdldW39f+lVwNqSF9ATM5DaxQpLoNAb6NLnD01Wsbd530Rvw+uS0wu5OoDXa2IqJuVKRfrQQ4fbB7B2/Qz29Es0lpBisaiW4JkGqEFvnfHf0kOK5urqSs7Oz6V4cirfjotycPinfpbLZe0fzzSjt874b6E00NUr8Zk5ScymZCaVltn5jO65mPAlkiHAm4yfW1z6cTAF0WxzSiv6Q9paocjmVucvPcpetsHDrLS2TSyIe35XZ/xaSp0enwyNjMna+obKfmNzS0bGwlBn509AxmJSg8NjCsgiDFACGvTWGZ+i+dhi00z7Q4MSicYghLhMx5O6ItFp+Tw4LG5fh3yy2BXo96aX1Yd4JrWzsyuF5RVJguJZUJ4vLMnm1rYCmxqftNFX0XhCwpNTCm51usXpbpdhfD8RmcL7MbE63P8CWqXRateE2Jp0ZkF6B0JicbjEhphAsFtGx8MvonldMo1vc3lkcWkZGc4pfZT63Hxa4skZ/TGTWIHJHaCcgGTEg4pT6YycnJ5KD8B6+j9LgsJKzkoIk8jmcr9Qyj+klKBcVKnT45e9/QOAZNTQG6DjGH05hPQXwMDW9o7O0mx+UZWZnJtXCv86OpIK/EnhLa+saS/5HSsn5Qpo9I8PrJI9pIlPTr8rvVTol697avSLUgkztKhVlOA3xpNCetLY/xfzXfeVyqVWSiaIZWp8qo2GJr2NEEZX7wAoCok/2CO+zm5dXb39MjuX0qp5xsrqqgqqs7tX4zj2GNePaeQNBBWQcabGZ4VH3451T0FYHW3i8vpxO7wc4nDDjzYHnoMyjn7mkFhocAT3qB9Xm0sHQ3ffAMD70J52FSEBiWVqfAJyVJFeQ4HMfBIVxBJJzboJgHxng3r9SKTJ6lA22gAah1DyuFdTEBqTYnIEJJap8SkaUkrAT5ZW8aOqFATEnhRxDxagYNLchCmkQxuVMAF6MzIdk/2DQykh9hyzdi41r8kSkDgmN/6SAhCQ+xZQRDrD+HeC02ZndxdVzsAuHUo1hwATc/sCiPMptbyiDgC6s/tFxsKT4gMDjCVWnfE5ETjOTqGydUwNP3zXgh5ovyYi8GBEBWOxO3FQEH3O6/03ODL6Agp2OJ2SUObk1DT62qGV05sqGgIRkA/cV6t/y9nZufqJtNASfQjmlLHifx32zAXDc5Lwhj87O1PBkWqOMjfYcCDWAaXzN95Ap/b9BIwppfxDSgn6ml5eLwTlfGRvdXJgZbI52dze1neM4e/u7u5V2VlUPINBQPBUegFtKegQMS7kOuP/6qZ+r5g643Nv0MvFoPeLqco/tmdtqzdZF/4AAAAASUVORK5CYII=" InformativeScreenshot="17d492d42d5c7f6b2ddc965e78bbef5f.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='odk8f1zcz' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="FuzzySelector" WaitForReadyArgument="Complete" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="0c4d9594aabbd6567efb9b906e7dcc2b.png" Selector="&lt;html app='chrome.exe' omit:htmlwindowname='eydaqircg' title='*Scheduled Processes*Oracle*Applications*' /&gt;" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1048,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;--- Ending Workflow: Oracle-RepublishScheduledProcessReport ---&quot;]" />
+  </Sequence>
+</Activity>
