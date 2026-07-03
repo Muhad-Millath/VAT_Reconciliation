@@ -39,21 +39,12 @@ The **UiPath Value Added Tax (VAT) Reconciliation Process** is a high-impact fin
 
 | Process Step | Description |
 | --- | --- |
-| **Extraction** | Programmatically logs into Oracle Fusion ERP.
+| **Extraction** | Programmatically logs into Oracle Fusion ERP. |
+| **Consolidation** | Downloads and aggregates 12+ critical financial reports. |
+| **Reconciliation** | Bridges data between ERP and MS Excel analytical models. |
+| **Error Handling** | Executes recovery cycles for system crashes or timeouts. |
+| **Finalization** | Prepares validated tax schedules for the Tax department. |
 
- |
-| **Consolidation** | Downloads and aggregates 12+ critical financial reports.
-
- |
-| **Reconciliation** | Bridges data between ERP and MS Excel analytical models.
-
- |
-| **Error Handling** | Executes recovery cycles for system crashes or timeouts.
-
- |
-| **Finalization** | Prepares validated tax schedules for the Tax department.
-
- |
 ---
 ## 👩‍💻 Author
 
